@@ -44,8 +44,8 @@ your own data locations.
   files — not published here (raw structures); `skempi_pdb_list.txt` is the manifest of PDB IDs
   needed to populate it. The exact Direct-only/Bridge-only/Direct+Bridge ablation numbers reported
   in the manuscript (Fig. 2D) are computed from `skempi_v2_horipy_eval_indirect.parquet`'s
-  `direct_nis`/`indirect_inner_nis`/`indirect_outer_nis` columns in the Fig. 2/3 reproducibility
-  script (not yet published — separate task).
+  `direct_nis`/`indirect_inner_nis`/`indirect_outer_nis` columns in
+  `analysis/figures/generate_figure2_skempi.py` (below).
 - **`analysis/structural_baselines/`** — the structural-baseline comparison (all-atom / Cα-Cβ
   contact-count AUCs vs. HORI-EN) reported in Results. Rebuilds its labels directly from
   `skempi_v2_horipy_eval.parquet` (`build_labels.py` → `full_benchmark.csv`,
@@ -64,6 +64,14 @@ your own data locations.
   (`titanHR_dataset/titan_subset_proteins.txt`, `titan_subset_manifest.tsv`) to regenerate the
   decoy set locally, then run the HORI-EN pipeline over it to produce the analysis pickles
   `extract_deep_features.py`/`recalculate_kbp_violations.py` expect in `titan_hr_run/`.
+- **`analysis/figures/`** — one script per manuscript figure, run directly against the published
+  data above with no other inputs needed. `generate_figure2_skempi.py` reads
+  `analysis/skempi_validation/skempi_v2_horipy_eval(_indirect).parquet` and reproduces Fig. 2A–D
+  (hotspot ROC-AUC, enrichment, Direct/Bridge ablation). `generate_figure3_titan.py` reads
+  `analysis/titan_hr/titan_hr_run/titan_deep_features.csv` and `kbp_violation_analysis.csv` and
+  reproduces Fig. 3A–D (native-vs-decoy discrimination, RMSD correlation). Both scripts print the
+  exact numbers cited in the Results text (AUCs, p-values, Spearman ρ) alongside writing the SVG,
+  so the output can be checked directly against the manuscript.
 
 None of the large intermediate/raw files (multi-GB validation parquets, decoy structure archives,
 downloaded PDB structures) are stored in this repository. Every excluded file is either
