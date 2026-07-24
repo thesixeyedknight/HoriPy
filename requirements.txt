@@ -1,5 +1,5 @@
-propka
-numpy
-freesasa
-tqdm
-requests
+propka==3.5.1
+numpy==2.2.2
+freesasa==2.2.1
+tqdm==4.67.1
+requests==2.32.3

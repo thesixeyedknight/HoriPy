@@ -1,0 +1,5 @@
+N: 4765
+Positives: 1029
+AUC All-Atom: 0.5993
+AUC Ca/Cb: 0.5753
+AUC Hori-EN: 0.7784
