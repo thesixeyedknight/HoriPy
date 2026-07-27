@@ -73,7 +73,7 @@ your own data locations.
   exact numbers cited in the Results text (AUCs, p-values, Spearman ρ) alongside writing the SVG,
   so the output can be checked directly against the manuscript.
 - **`analysis/benchmark/`** — `benchmark_runtime.py` reproduces the runtime/peak-memory numbers
-  in Results §3.6, timing the full `Hori()` pipeline on the bundled `examples/` structures
+  reported in Results, timing the full `Hori()` pipeline on the bundled `examples/` structures
   (172–2,094 residues) in isolated subprocesses so peak RSS (`resource.getrusage`, summed across
   the main process and reaped children — the PDB2PQR subprocess and multiprocessing worker pool)
   reflects only that one run. Output: `benchmark_results.csv`.
