@@ -36,11 +36,9 @@ DEFAULT_STRUCTURES = [
 
 
 def _residue_count(filename: str) -> int:
-    """Count residues directly from the raw file (PDB auth numbering, or mmCIF
-    auth_seq_id/auth_asym_id columns). Deliberately does NOT go through
-    hori.parsing.make_pdb_from_cif, which indexes CIF residues by label_seq_id
-    instead of auth_seq_id (see tests/test_5dno_bug.py) and silently collapses
-    distinct residues onto the same number for every bundled .cif example."""
+    """Count residues directly from the raw file (PDB fixed-width columns, or
+    mmCIF auth_seq_id/auth_asym_id fields) — the author-deposited numbering
+    that PDB residue numbers conventionally refer to."""
     with open(filename) as f:
         lines = f.readlines()
     is_cif = filename.endswith(".cif")
