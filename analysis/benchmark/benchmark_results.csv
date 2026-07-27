@@ -1,0 +1,5 @@
+file,n_residues,wall_seconds,peak_mb
+5DNO.cif,172,2.42,76.4
+1a2p.pdb,324,4.49,105.0
+5KJI.cif,1240,17.79,297.5
+1BVP.cif,2094,33.09,409.2

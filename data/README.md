@@ -72,6 +72,11 @@ your own data locations.
   reproduces Fig. 3A–D (native-vs-decoy discrimination, RMSD correlation). Both scripts print the
   exact numbers cited in the Results text (AUCs, p-values, Spearman ρ) alongside writing the SVG,
   so the output can be checked directly against the manuscript.
+- **`analysis/benchmark/`** — `benchmark_runtime.py` reproduces the runtime/peak-memory numbers
+  in Results §3.6, timing the full `Hori()` pipeline on the bundled `examples/` structures
+  (172–2,094 residues) in isolated subprocesses so peak RSS (`resource.getrusage`, summed across
+  the main process and reaped children — the PDB2PQR subprocess and multiprocessing worker pool)
+  reflects only that one run. Output: `benchmark_results.csv`.
 
 None of the large intermediate/raw files (multi-GB validation parquets, decoy structure archives,
 downloaded PDB structures) are stored in this repository. Every excluded file is either
